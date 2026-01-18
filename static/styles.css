@@ -1,0 +1,923 @@
+/* Основные стили */
+:root {
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --secondary-color: #2c3e50;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --light-color: #ecf0f1;
+    --dark-color: #34495e;
+    --gray-color: #95a5a6;
+    --border-color: #ddd;
+    --bg-color: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.logo h1 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+}
+
+.header-status {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: var(--light-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gray-color);
+}
+
+.status-dot.online { background: var(--success-color); }
+.status-dot.offline { background: var(--danger-color); }
+.status-dot.connecting { background: var(--warning-color); animation: pulse 1.5s infinite; }
+.status-dot.error { background: var(--danger-color); }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.last-update {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--gray-color);
+    font-size: 0.9rem;
+}
+
+.header-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: var(--light-color);
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.stat-icon.connected { color: var(--success-color); }
+.stat-icon.temp { color: var(--danger-color); }
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--gray-color);
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+/* Добавлен стиль для четвертого элемента настроек */
+.stat-icon.settings {
+    color: var(--primary-color);
+}
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-header h2 {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Devices Section */
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.device-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.device-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.device-card.connected {
+    border-left: 4px solid var(--success-color);
+}
+
+.device-card.disconnected {
+    border-left: 4px solid var(--danger-color);
+}
+
+.device-card.selected {
+    border: 2px solid var(--primary-color);
+    background-color: #f0f8ff;
+}
+
+.device-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.device-id {
+    font-weight: bold;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.device-status {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: white;
+}
+
+.device-status.connected { background: var(--success-color); }
+.device-status.disconnected { background: var(--danger-color); }
+
+.device-data {
+    display: grid;
+    gap: 8px;
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.data-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--gray-color);
+}
+
+.data-value {
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+.data-value.no-data {
+    color: var(--gray-color);
+    font-style: italic;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray-color);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+/* Стиль для выделенной карточки прибора */
+.device-card.selected {
+    border: 2px solid var(--primary-color);
+    background-color: #f0f8ff;
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+/* Стиль для имени прибора в заголовках графиков */
+.device-name-placeholder {
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: var(--gray-color);
+    font-style: italic;
+    transition: all 0.3s;
+}
+
+.device-name-placeholder.active {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-style: normal;
+}
+/* Charts Section */
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chart-header h3 {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.device-select {
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: white;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+    min-width: 200px;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.chart-wrapper {
+    height: 300px;
+    position: relative;
+}
+/* Контейнер для списка приборов в charts-section */
+.devices-list-container .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.devices-list-container .chart-header h3 {
+    margin: 0;
+}
+
+/* Обертка для скролла */
+.devices-list-wrapper {
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Сетка для скроллируемого списка приборов */
+.devices-grid-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+}
+
+/* Упрощенные карточки приборов (2 строки) */
+.device-card-compact {
+    background: white;
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid var(--success-color);
+    border-left-color: var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.device-card-compact.connected {
+    border-left-color: var(--success-color);
+}
+
+.device-card-compact.disconnected {
+    border-left-color: var(--danger-color);
+}
+
+.device-card-compact.selected {
+    background-color: #f0f8ff;
+    border: 2px solid var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+/* Первая строка - название прибора */
+.device-header-compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.device-name-compact {
+    font-weight: bold;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.device-status-compact {
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+}
+
+.device-status-compact.connected { background: var(--success-color); }
+.device-status-compact.disconnected { background: var(--danger-color); }
+
+/* Вторая строка - параметры */
+.device-data-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+}
+
+.data-item-compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3px;
+}
+
+.data-icon-compact {
+    font-size: 0.8rem;
+    color: var(--gray-color);
+    margin-bottom: 2px;
+}
+
+.data-value-compact {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--dark-color);
+    line-height: 1.2;
+}
+
+.data-value-compact.no-data {
+    color: var(--gray-color);
+    font-style: italic;
+    font-weight: normal;
+}
+
+.data-label-compact {
+    font-size: 0.6rem;
+    color: var(--gray-color);
+    margin-top: 1px;
+    line-height: 1.1;
+}
+
+/* Стили для скроллбара */
+.devices-list-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.devices-list-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.devices-list-wrapper::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.devices-list-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Состояние, когда нет приборов */
+.empty-state-compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--gray-color);
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-state-compact i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.empty-state-compact p {
+    font-size: 0.9rem;
+    max-width: 200px;
+}
+/* Стили для карты */
+#map {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Стили для маркеров */
+.custom-marker {
+    background: transparent;
+    border: none;
+}
+
+/* Чтобы карта занимала весь контейнер */
+.chart-wrapper #map {
+    height: 100%;
+    width: 100%;
+    min-height: 250px; /* Минимальная высота, чтобы карта не схлопывалась */
+}
+
+/* Стили для popup карты */
+.leaflet-popup-content {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 250px;
+}
+
+.leaflet-popup-content h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.leaflet-popup-content p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+/* Адаптивность для карты */
+@media (max-width: 768px) {
+    .chart-wrapper #map {
+        min-height: 200px;
+    }
+}
+/* Стили для карты */
+#map {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Стили для маркеров */
+.custom-marker {
+    background: transparent;
+    border: none;
+}
+
+/* Анимация пульсации для выделенного маркера */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Стили для tooltip карты */
+.custom-tooltip {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: 1px solid #ddd;
+}
+
+.custom-tooltip .leaflet-tooltip-top:before {
+    border-top-color: rgba(255, 255, 255, 0.95);
+}
+
+.map-tooltip {
+    line-height: 1.3;
+}
+
+.tooltip-data {
+    margin-top: 3px;
+    color: #666;
+}
+
+.tooltip-data span {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+
+
+/* Чтобы карта занимала весь контейнер */
+.chart-wrapper #map {
+    height: 100%;
+    width: 100%;
+    min-height: 250px;
+}
+
+/* Адаптивность для карты */
+@media (max-width: 768px) {
+    .chart-wrapper #map {
+        min-height: 200px;
+    }
+
+    .custom-popup .leaflet-popup-content {
+        min-width: 180px;
+    }
+
+    .map-popup {
+        padding: 10px 12px;
+    }
+
+    .popup-content {
+        font-size: 12px;
+    }
+}
+/* Стили для модального окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--primary-color);
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.modal-close:hover {
+    transform: scale(1.2);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* Config Section */
+.config-section {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Обновлены стили формы в модальном окне */
+.config-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: var(--light-color);
+    color: var(--dark-color);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.btn:hover {
+    background: var(--gray-color);
+    color: white;
+}
+
+.btn.active {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-small {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+}
+
+/* Footer */
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    padding: 20px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+}
+
+.toast {
+    background: white;
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.3s ease;
+    border-left: 4px solid var(--primary-color);
+}
+
+.toast.success { border-left-color: var(--success-color); }
+.toast.error { border-left-color: var(--danger-color); }
+.toast.warning { border-left-color: var(--warning-color); }
+.toast.info { border-left-color: var(--primary-color); }
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    .device-select {
+        min-width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+.chart-wrapper {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
